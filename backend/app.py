@@ -38,7 +38,7 @@ except Exception:
     import google.generativeai as old_genai
     if api_key:
         old_genai.configure(api_key=api_key)
-        client = old_genai.GenerativeModel("gemini-1.5-flash")
+        client = old_genai.GenerativeModel("gemini-2.5-flash")
     else:
         client = None
     USE_NEW_GENAI = False
@@ -146,7 +146,7 @@ Job Description:
     try:
         if USE_NEW_GENAI:
             response = client.models.generate_content(
-                model="gemini-2.0-flash",
+                model="gemini-2.5-flash",
                 contents=prompt
             )
         else:
